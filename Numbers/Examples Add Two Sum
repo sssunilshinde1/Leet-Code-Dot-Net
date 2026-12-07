@@ -244,3 +244,42 @@ class HelloWorld {
 }
 
 ____________________________
+Here is the two-HashSet C# solution when you only need the unique element values (not their indices) in O(n) time.
+using System;
+using System.Collections.Generic;
+
+class HelloWorld {
+    static void Main() {
+        int[] nums = {1, 3, 3, 3, 2, 4};
+        HelloWorld n = new HelloWorld();
+        var pairs = n.AllUniqueTwoSumValues(nums, 6);
+        
+        foreach (var item in pairs) {
+            Console.WriteLine($"[{string.Join(", ", item)}]");
+        }
+    }
+
+    public List<int[]> AllUniqueTwoSumValues(int[] nums, int target) {
+        var result = new List<int[]>();
+        var seen = new HashSet<int>(); // Tracks numbers we've encountered so far
+        var used = new HashSet<int>(); // Tracks numbers already included in a valid pair
+
+        foreach (int num in nums) {
+            int complement = target - num;
+
+            // If complement was seen earlier AND num hasn't been paired yet
+            if (seen.Contains(complement) && !used.Contains(num)) {
+                result.Add(new int[] { complement, num });
+
+                // Lock both values so duplicate pairs are never added
+                used.Add(num);
+                used.Add(complement);
+            }
+
+            seen.Add(num);
+        }
+
+        return result;
+    }
+}
+
