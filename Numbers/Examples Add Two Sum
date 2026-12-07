@@ -170,3 +170,34 @@ namespace AddTwoNumbersApp
         }
     }
 }
+
+
+__________________________________
+Give me all possible combinations.
+
+using System.Collections.Generic;
+
+public class Solution {
+    public List<int[]> AllTwoSumIndices(int[] nums, int target) {
+        var result = new List<int[]>();
+        // Maps each number to all indices where it has appeared
+        var seen = new Dictionary<int, List<int>>();
+
+        for (int i = 0; i < nums.Length; i++) {
+            int complement = target - nums[i];
+
+            if (seen.TryGetValue(complement, out List<int> indices)) {
+                foreach (int prevIndex in indices) {
+                    result.Add(new int[] { prevIndex, i });
+                }
+            }
+
+            if (!seen.ContainsKey(nums[i])) {
+                seen[nums[i]] = new List<int>();
+            }
+            seen[nums[i]].Add(i);
+        }
+
+        return result;
+    }
+}
